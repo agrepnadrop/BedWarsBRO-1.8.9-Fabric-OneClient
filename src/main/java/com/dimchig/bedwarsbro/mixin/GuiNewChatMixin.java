@@ -12,6 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class GuiNewChatMixin {
     @Inject(method = "printChatMessage(Lnet/minecraft/util/IChatComponent;)V", at = @At("HEAD"))
     private void bedwarsbro$trackMatchMessages(IChatComponent component, CallbackInfo ci) {
-        if (component != null) BedWarsMatchTracker.onChat(component.getFormattedText());
+        if (component != null) {
+            String message = component.getFormattedText();
+            BedWarsMatchTracker.onChat(message);
+            ClientFeatures.onChatMessage(message);
+        }
     }
 }

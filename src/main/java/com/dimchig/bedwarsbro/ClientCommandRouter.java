@@ -37,6 +37,7 @@ public final class ClientCommandRouter {
         if ("fps".equals(sub)) { ClientFeatures.toggleFps(); line("§aFPS: " + state(ClientFeatures.isFpsEnabled())); return true; }
         if ("items".equals(sub)) { ClientFeatures.toggleInventoryCounter(); line("§aСчетчик предметов: " + state(ClientFeatures.isInventoryCounterEnabled())); return true; }
         if ("potions".equals(sub)) { ClientFeatures.togglePotionTracker(); line("§aЭффекты зелий: " + state(ClientFeatures.isPotionTrackerEnabled())); return true; }
+        if ("events".equals(sub)) { ClientFeatures.toggleEventFeed(); line("§aЛента событий: " + state(ClientFeatures.isEventFeedEnabled())); return true; }
         line("§cНеизвестная команда. Напиши §e/bwbro help");
         return true;
     }

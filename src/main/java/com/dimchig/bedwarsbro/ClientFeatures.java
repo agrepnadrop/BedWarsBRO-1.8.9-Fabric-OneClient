@@ -30,6 +30,7 @@ public final class ClientFeatures {
     }
 
     public static void tick() {
+        MatchEventFeed.tick();
         if (!initialized) return;
         if (MC.theWorld != timerWorld) {
             timerWorld = MC.theWorld;
@@ -50,6 +51,7 @@ public final class ClientFeatures {
     public static void toggleFps() { CONFIG.fpsEnabled = !CONFIG.fpsEnabled; CONFIG.save(); }
     public static void toggleInventoryCounter() { CONFIG.inventoryCounterEnabled = !CONFIG.inventoryCounterEnabled; CONFIG.save(); }
     public static void togglePotionTracker() { CONFIG.potionTrackerEnabled = !CONFIG.potionTrackerEnabled; CONFIG.save(); }
+    public static void toggleEventFeed() { CONFIG.eventFeedEnabled = !CONFIG.eventFeedEnabled; CONFIG.save(); }
 
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
@@ -59,6 +61,7 @@ public final class ClientFeatures {
     public static boolean isFpsEnabled() { return initialized && CONFIG.fpsEnabled; }
     public static boolean isInventoryCounterEnabled() { return initialized && CONFIG.inventoryCounterEnabled; }
     public static boolean isPotionTrackerEnabled() { return initialized && CONFIG.potionTrackerEnabled; }
+    public static boolean isEventFeedEnabled() { return initialized && CONFIG.eventFeedEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
 
     public static String getOverlayText() { return "BedwarsBro 2.6 | OneClient port"; }
@@ -85,6 +88,8 @@ public final class ClientFeatures {
 
     public static String getInventoryText() { return isInventoryCounterEnabled() ? LocalStatusTracker.getInventoryText() : null; }
     public static String getPotionText() { return isPotionTrackerEnabled() ? LocalStatusTracker.getPotionText() : null; }
+    public static String[] getEventFeedLines() { return isEventFeedEnabled() ? MatchEventFeed.getLines() : new String[0]; }
+    public static void onChatMessage(String message) { MatchEventFeed.onChat(message); }
 
     public static String getFpsText() {
         return isFpsEnabled() && MC.thePlayer != null ? "FPS " + Minecraft.getDebugFPS() : null;

@@ -29,6 +29,11 @@ abstract class GuiIngameMixin {
             ClientFeatures.getPotionText()
         };
         int[] colors = new int[] {0x80D8FF, 0xB0FFB0, 0xFFD080, 0xFFFFFF, 0xFFFF80, 0x80FFC0, 0xD0B0FF};
+        int eventY = y;
+        for (String event : ClientFeatures.getEventFeedLines()) {
+            mc.fontRendererObj.drawStringWithShadow(event, 6, eventY, 0xFFB080);
+            eventY += 10;
+        }
         for (int i = 0; i < lines.length; i++) {
             if (lines[i] != null) {
                 mc.fontRendererObj.drawStringWithShadow(lines[i], 6, y, colors[i]);

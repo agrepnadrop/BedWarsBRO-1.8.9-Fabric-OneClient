@@ -16,6 +16,7 @@ public final class BedWarsBroConfig {
     public boolean fpsEnabled = true;
     public boolean inventoryCounterEnabled = true;
     public boolean potionTrackerEnabled = true;
+    public boolean eventFeedEnabled = true;
 
     public void load() {
         File file = getFile();
@@ -31,6 +32,7 @@ public final class BedWarsBroConfig {
             fpsEnabled = Boolean.parseBoolean(values.getProperty("hud.fps.enabled", "true"));
             inventoryCounterEnabled = Boolean.parseBoolean(values.getProperty("hud.inventory.enabled", "true"));
             potionTrackerEnabled = Boolean.parseBoolean(values.getProperty("hud.potions.enabled", "true"));
+            eventFeedEnabled = Boolean.parseBoolean(values.getProperty("hud.events.enabled", "true"));
         } catch (Exception e) {
             BedWarsBroClient.LOGGER.warn("Could not read BedwarsBro config; using defaults.", e);
         }
@@ -46,6 +48,7 @@ public final class BedWarsBroConfig {
         values.setProperty("hud.fps.enabled", Boolean.toString(fpsEnabled));
         values.setProperty("hud.inventory.enabled", Boolean.toString(inventoryCounterEnabled));
         values.setProperty("hud.potions.enabled", Boolean.toString(potionTrackerEnabled));
+        values.setProperty("hud.events.enabled", Boolean.toString(eventFeedEnabled));
         try (FileOutputStream out = new FileOutputStream(getFile())) {
             values.store(out, "BedwarsBro client settings");
         } catch (Exception e) {
