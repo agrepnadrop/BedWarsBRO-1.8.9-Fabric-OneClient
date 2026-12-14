@@ -12,7 +12,9 @@ Ornithe Calamus Gen 2.
 - HUD: local session clock, match clock, generator countdowns, coordinates and FPS.
 - Low-wool crosshair warning from the original `GuiCrosshairBlocks`: displays only the local held wool count (10 or fewer) when looking down in an active BedWars match; configurable in F8.
 - Singleplayer-only Godbridge angle helper: `/bwbro godbridge` smoothly aligns yaw to the nearest diagonal and pitch to 75 degrees; `/bwbro godbridge off` disables it.
-- Singleplayer-only bed scanner: `/bwbro bedscan` scans the local integrated world within 24 blocks horizontally and 8 vertically, then displays up to three nearest bed-block coordinates and distances; `/bwbro bedscan off` disables it. Both helpers forcibly reset when leaving singleplayer.
+- Singleplayer-only bed scanner: `/bwbro bedscan` scans the local integrated world within 24 blocks horizontally and 8 vertically, then displays up to three nearest bed-block coordinates and distances; `/bwbro bedscan off` disables it.
+- Singleplayer-only convenience ports: `/bwbro autosprint` enables sprint while moving forward; `/bwbro maxwool` switches to a larger wool stack when the held stack is low; `/bwbro bedtool` selects the strongest hotbar tool when mining a bed. Use the same commands with `off` to disable.
+- All offline helpers forcibly reset when leaving singleplayer.
 - Match-state detection based on scoreboard team-name/suffix heuristic,
   with original Russian game-start and team-victory chat markers as additional signals.
 - Generator countdowns read from nearby server-provided armor-stand holograms.
@@ -31,7 +33,7 @@ additional harmless hint/UI modules, minimap review, and broader settings covera
 Decompiled MCP/SRG references must be checked module by module against target mappings.
 
 The Godbridge angle helper and bed scanner are hard-gated to an integrated singleplayer
-world and disable themselves when a multiplayer server is joined. No aim or scanning
+world and disable themselves when a multiplayer server is joined. No aim, bed scanning, movement automation or hotbar automation
 feature is active on multiplayer servers. Other features intended to provide unfair
 multiplayer advantage, player tracking/ESP, automated combat aiming or anti-cheat
 evasion are intentionally excluded.
