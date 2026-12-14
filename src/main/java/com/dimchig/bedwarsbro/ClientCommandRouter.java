@@ -12,6 +12,7 @@ public final class ClientCommandRouter {
         if (message == null || !message.startsWith("/")) return false;
         String first = message.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
         if (first.equals("/bwbroshop")) { PurchaseHistoryTracker.showSummary(); return true; }
+        if (first.equals("/bwrainbow")) { sendRainbow(message.trim()); return true; }
         if (first.equals("/bwf") || first.equals("/bwmute")) {
             handleNameList(first.equals("/bwf"), message.trim().split("\\s+"));
             return true;
@@ -35,6 +36,7 @@ public final class ClientCommandRouter {
             line("§e/bwbro events §7— лента событий");
             line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
             line("§e/bwbroshop §7— история покупок");
+            line("§e/bwrainbow текст §7— отправить сообщение с чередующимися цветами");
             line("§e/bwf add|remove|list [ник] §7— локальный список друзей");
             line("§e/bwmute add|remove|list [ник] §7— список локальных mute-меток");
             line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
@@ -56,6 +58,40 @@ public final class ClientCommandRouter {
         return true;
     }
 
+
+
+    /** Formats and sends only the text explicitly supplied by the user in this command. */
+    private static void sendRainbow(String command) {
+        String text = command.length() > "/bwrainbow".length()
+                ? command.substring("/bwrainbow".length()).trim() : "";
+        if (text.isEmpty()) {
+            line("§eИспользование: /bwrainbow текст");
+            return;
+        }
+        boolean global = text.startsWith("!");
+        if (global) text = text.substring(1).trim();
+        if (text.isEmpty()) {
+            line("§eДобавь текст после /bwrainbow");
+            return;
+        }
+        final String[] colors = {"§c", "§6", "§e", "§a", "§b", "§9", "§d"};
+        StringBuilder formatted = new StringBuilder();
+        int color = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (!Character.isWhitespace(ch)) {
+                formatted.append(colors[color++ % colors.length]);
+            }
+            formatted.append(ch);
+        }
+        String outgoing = (global ? "!" : "") + formatted + "§r";
+        if (outgoing.length() > 100) {
+            line("§cСообщение слишком длинное для чата (лимит 100 символов с цветовыми кодами).");
+            return;
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.thePlayer != null) mc.thePlayer.sendChatMessage(outgoing);
+    }
 
     private static void handleNameList(boolean friends, String[] parts) {
         String kind = friends ? "друзей" : "mute-меток";
