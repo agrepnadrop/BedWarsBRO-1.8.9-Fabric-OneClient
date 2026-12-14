@@ -7,7 +7,8 @@
   "client": [
     "MinecraftLifecycleMixin",
     "GuiIngameMixin",
-    "GuiNewChatMixin"
+    "GuiNewChatMixin",
+    "GuiScreenCommandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

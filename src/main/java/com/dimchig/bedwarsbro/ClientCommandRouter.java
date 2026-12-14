@@ -1,0 +1,48 @@
+package com.dimchig.bedwarsbro;
+
+import java.util.Locale;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ChatComponentText;
+
+/** Small, local-only command adapter for the recovered /bwbro help aliases. */
+public final class ClientCommandRouter {
+    private ClientCommandRouter() {}
+
+    public static boolean handle(String message) {
+        if (message == null || !message.startsWith("/")) return false;
+        String[] parts = message.trim().split("\\s+");
+        String command = parts[0].toLowerCase(Locale.ROOT);
+        if (!command.equals("/bwbro") && !command.equals("/bedwarswbro") && !command.equals("/bro")) return false;
+        String sub = parts.length > 1 ? parts[1].toLowerCase(Locale.ROOT) : "help";
+        if ("help".equals(sub) || parts.length == 1) {
+            line("§8§m--------------------------------");
+            line("§cBedwars§fBro §7v2.6 §8| §bOneClient");
+            line("§e/bwbro hud §7— включить/выключить HUD");
+            line("§e/bwbro settings §7— открыть настройки (F8)");
+            line("§e/bwbro session §7— таймер локальной сессии");
+            line("§e/bwbro match §7— таймер матча");
+            line("§e/bwbro generators §7— таймеры генераторов");
+            line("§e/bwbro coords §7— координаты");
+            line("§e/bwbro fps §7— счётчик FPS");
+            line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
+            line("§8§m--------------------------------");
+            return true;
+        }
+        if ("hud".equals(sub)) { ClientFeatures.toggleOverlay(); line("§aHUD: " + (ClientFeatures.isOverlayEnabled() ? "включен" : "выключен")); return true; }
+        if ("settings".equals(sub)) { Minecraft.getMinecraft().displayGuiScreen(new com.dimchig.bedwarsbro.gui.GuiBedwarsBroSettings()); return true; }
+        if ("session".equals(sub)) { ClientFeatures.toggleSessionTimer(); line("§aТаймер сессии: " + state(ClientFeatures.isSessionTimerEnabled())); return true; }
+        if ("match".equals(sub)) { ClientFeatures.toggleMatchTimer(); line("§aТаймер матча: " + state(ClientFeatures.isMatchTimerEnabled())); return true; }
+        if ("generators".equals(sub)) { ClientFeatures.toggleGeneratorTimers(); line("§aТаймеры генераторов: " + state(ClientFeatures.isGeneratorTimersEnabled())); return true; }
+        if ("coords".equals(sub)) { ClientFeatures.toggleCoordinates(); line("§aКоординаты: " + state(ClientFeatures.isCoordinatesEnabled())); return true; }
+        if ("fps".equals(sub)) { ClientFeatures.toggleFps(); line("§aFPS: " + state(ClientFeatures.isFpsEnabled())); return true; }
+        line("§cНеизвестная команда. Напиши §e/bwbro help");
+        return true;
+    }
+
+    private static String state(boolean enabled) { return enabled ? "включены" : "выключены"; }
+
+    private static void line(String text) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.thePlayer != null) mc.thePlayer.addChatMessage(new ChatComponentText(text));
+    }
+}
