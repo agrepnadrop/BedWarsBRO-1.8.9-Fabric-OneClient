@@ -10,6 +10,7 @@ Ornithe Calamus Gen 2.
 - Settings screen on **F8**, status overlay toggle on **O**.
 - Persistent configuration in `bedwarsbro.properties`.
 - HUD: local session clock, match clock, generator countdowns, coordinates and FPS.
+- Low-wool crosshair warning from the original `GuiCrosshairBlocks`: displays only the local held wool count (10 or fewer) when looking down in an active BedWars match; configurable in F8.
 - Match-state detection based on scoreboard team-name/suffix heuristic,
   with original Russian game-start and team-victory chat markers as additional signals.
 - Generator countdowns read from nearby server-provided armor-stand holograms.

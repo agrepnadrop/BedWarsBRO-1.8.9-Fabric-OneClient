@@ -16,6 +16,14 @@ abstract class GuiIngameMixin {
     @Inject(method = "renderGameOverlay(F)V", at = @At("TAIL"))
     private void bedwarsbro$renderOverlay(float partialTicks, CallbackInfo ci) {
         if (!ClientFeatures.isOverlayVisible()) return;
+        String woolWarning = ClientFeatures.getWoolWarningText();
+        if (woolWarning != null) {
+            int centerX = mc.displayWidth / 2 / 2;
+            int centerY = mc.displayHeight / 2 / 2;
+            mc.fontRendererObj.drawStringWithShadow(woolWarning,
+                    centerX - mc.fontRendererObj.getStringWidth(woolWarning) / 2,
+                    centerY - mc.fontRendererObj.FONT_HEIGHT - 5, 0xFFFF5555);
+        }
         int y = 6;
         mc.fontRendererObj.drawStringWithShadow(ClientFeatures.getOverlayText(), 6, y, 0xFFFFFF);
         y += 11;
