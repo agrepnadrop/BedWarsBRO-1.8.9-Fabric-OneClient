@@ -39,6 +39,7 @@ public final class ClientFeatures {
         BedWarsMatchTracker.tick();
         GeneratorTimerTracker.tick();
         SingleplayerAssist.tick();
+        SingleplayerConvenience.tick();
         if (MC.thePlayer == null) return;
         while (overlayKey.isPressed()) toggleOverlay();
         while (settingsKey.isPressed()) MC.displayGuiScreen(new GuiBedwarsBroSettings());

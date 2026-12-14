@@ -38,6 +38,9 @@ public final class ClientCommandRouter {
             line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
             line("§e/bwbro godbridge [off] §7— автоугол годбриджа (только синглплеер)");
             line("§e/bwbro bedscan [off] §7— поиск кроватей (только синглплеер)");
+            line("§e/bwbro autosprint [off] §7— автоспринт (только синглплеер)");
+            line("§e/bwbro maxwool [off] §7— выбор большего стака шерсти (только синглплеер)");
+            line("§e/bwbro bedtool [off] §7— автоподбор инструмента для кровати (только синглплеер)");
             line("§e/bwbroshop §7— история покупок");
             line("§e/r текст §7— отправить радужное сообщение");
             line("§e/rs палитра §7— настроить цвета (/rs help)");
@@ -65,6 +68,18 @@ public final class ClientCommandRouter {
             } else {
                 SingleplayerAssist.setGodbridgeEnabled(enabled);
                 line("§aАвтоугол годбриджа: " + state(enabled));
+            }
+            return true;
+        }
+        if ("autosprint".equals(sub) || "maxwool".equals(sub) || "bedtool".equals(sub)) {
+            boolean enabled = parts.length < 3 || !"off".equalsIgnoreCase(parts[2]);
+            if (!Minecraft.getMinecraft().isSingleplayer()) {
+                line("§cЭта функция доступна только в одиночном мире.");
+            } else {
+                if ("autosprint".equals(sub)) SingleplayerConvenience.setAutoSprint(enabled);
+                else if ("maxwool".equals(sub)) SingleplayerConvenience.setMaxWool(enabled);
+                else SingleplayerConvenience.setBedAutoTool(enabled);
+                line("§a" + sub + ": " + state(enabled));
             }
             return true;
         }
