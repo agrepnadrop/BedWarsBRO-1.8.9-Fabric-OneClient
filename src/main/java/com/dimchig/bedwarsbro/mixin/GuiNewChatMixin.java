@@ -19,7 +19,7 @@ abstract class GuiNewChatMixin {
             String message = component.getFormattedText();
             String plain = component.getUnformattedText();
             java.util.regex.Matcher sender = java.util.regex.Pattern
-                    .compile("(?:^|\\\\s)([A-Za-z0-9_]{1,16}):\\\\s")
+                    .compile("(?:^|\\s)([A-Za-z0-9_]{1,16}):\\s")
                     .matcher(plain);
             if (sender.find()) {
                 String name = sender.group(1);
