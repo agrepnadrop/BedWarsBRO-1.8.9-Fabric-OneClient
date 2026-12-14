@@ -10,6 +10,8 @@ public final class ClientCommandRouter {
 
     public static boolean handle(String message) {
         if (message == null || !message.startsWith("/")) return false;
+        String first = message.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
+        if (first.equals("/bwbroshop")) { PurchaseHistoryTracker.showSummary(); return true; }
         String[] parts = message.trim().split("\\s+");
         String command = parts[0].toLowerCase(Locale.ROOT);
         if (!command.equals("/bwbro") && !command.equals("/bedwarswbro") && !command.equals("/bro")) return false;

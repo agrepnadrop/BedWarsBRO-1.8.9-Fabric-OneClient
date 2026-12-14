@@ -15,6 +15,8 @@ abstract class GuiNewChatMixin {
         if (component != null) {
             String message = component.getFormattedText();
             BedWarsMatchTracker.onChat(message);
+            PurchaseHistoryTracker.onChat(message);
+            if (message.contains("Защити свою кровать и сломай чужие кровати.")) PurchaseHistoryTracker.onGameStarted();
             ClientFeatures.onChatMessage(message);
         }
     }
