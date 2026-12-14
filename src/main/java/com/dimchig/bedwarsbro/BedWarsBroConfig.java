@@ -14,6 +14,8 @@ public final class BedWarsBroConfig {
     public boolean generatorTimersEnabled = true;
     public boolean coordinatesEnabled = true;
     public boolean fpsEnabled = true;
+    public boolean inventoryCounterEnabled = true;
+    public boolean potionTrackerEnabled = true;
 
     public void load() {
         File file = getFile();
@@ -27,6 +29,8 @@ public final class BedWarsBroConfig {
             generatorTimersEnabled = Boolean.parseBoolean(values.getProperty("timer.generators.enabled", "true"));
             coordinatesEnabled = Boolean.parseBoolean(values.getProperty("hud.coordinates.enabled", "true"));
             fpsEnabled = Boolean.parseBoolean(values.getProperty("hud.fps.enabled", "true"));
+            inventoryCounterEnabled = Boolean.parseBoolean(values.getProperty("hud.inventory.enabled", "true"));
+            potionTrackerEnabled = Boolean.parseBoolean(values.getProperty("hud.potions.enabled", "true"));
         } catch (Exception e) {
             BedWarsBroClient.LOGGER.warn("Could not read BedwarsBro config; using defaults.", e);
         }
@@ -40,6 +44,8 @@ public final class BedWarsBroConfig {
         values.setProperty("timer.generators.enabled", Boolean.toString(generatorTimersEnabled));
         values.setProperty("hud.coordinates.enabled", Boolean.toString(coordinatesEnabled));
         values.setProperty("hud.fps.enabled", Boolean.toString(fpsEnabled));
+        values.setProperty("hud.inventory.enabled", Boolean.toString(inventoryCounterEnabled));
+        values.setProperty("hud.potions.enabled", Boolean.toString(potionTrackerEnabled));
         try (FileOutputStream out = new FileOutputStream(getFile())) {
             values.store(out, "BedwarsBro client settings");
         } catch (Exception e) {

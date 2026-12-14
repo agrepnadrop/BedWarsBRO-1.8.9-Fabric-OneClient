@@ -24,9 +24,11 @@ abstract class GuiIngameMixin {
             ClientFeatures.getSessionTimerText(),
             ClientFeatures.getGeneratorTimersText(),
             ClientFeatures.getCoordinatesText(),
-            ClientFeatures.getFpsText()
+            ClientFeatures.getFpsText(),
+            ClientFeatures.getInventoryText(),
+            ClientFeatures.getPotionText()
         };
-        int[] colors = new int[] {0x80D8FF, 0xB0FFB0, 0xFFD080, 0xFFFFFF, 0xFFFF80};
+        int[] colors = new int[] {0x80D8FF, 0xB0FFB0, 0xFFD080, 0xFFFFFF, 0xFFFF80, 0x80FFC0, 0xD0B0FF};
         for (int i = 0; i < lines.length; i++) {
             if (lines[i] != null) {
                 mc.fontRendererObj.drawStringWithShadow(lines[i], 6, y, colors[i]);

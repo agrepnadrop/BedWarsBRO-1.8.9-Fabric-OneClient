@@ -48,6 +48,8 @@ public final class ClientFeatures {
     public static void toggleGeneratorTimers() { CONFIG.generatorTimersEnabled = !CONFIG.generatorTimersEnabled; CONFIG.save(); }
     public static void toggleCoordinates() { CONFIG.coordinatesEnabled = !CONFIG.coordinatesEnabled; CONFIG.save(); }
     public static void toggleFps() { CONFIG.fpsEnabled = !CONFIG.fpsEnabled; CONFIG.save(); }
+    public static void toggleInventoryCounter() { CONFIG.inventoryCounterEnabled = !CONFIG.inventoryCounterEnabled; CONFIG.save(); }
+    public static void togglePotionTracker() { CONFIG.potionTrackerEnabled = !CONFIG.potionTrackerEnabled; CONFIG.save(); }
 
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
@@ -55,6 +57,8 @@ public final class ClientFeatures {
     public static boolean isGeneratorTimersEnabled() { return initialized && CONFIG.generatorTimersEnabled; }
     public static boolean isCoordinatesEnabled() { return initialized && CONFIG.coordinatesEnabled; }
     public static boolean isFpsEnabled() { return initialized && CONFIG.fpsEnabled; }
+    public static boolean isInventoryCounterEnabled() { return initialized && CONFIG.inventoryCounterEnabled; }
+    public static boolean isPotionTrackerEnabled() { return initialized && CONFIG.potionTrackerEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
 
     public static String getOverlayText() { return "BedwarsBro 2.6 | OneClient port"; }
@@ -78,6 +82,9 @@ public final class ClientFeatures {
         return String.format("XYZ %.1f / %.1f / %.1f",
                 MC.thePlayer.posX, MC.thePlayer.getEntityBoundingBox().minY, MC.thePlayer.posZ);
     }
+
+    public static String getInventoryText() { return isInventoryCounterEnabled() ? LocalStatusTracker.getInventoryText() : null; }
+    public static String getPotionText() { return isPotionTrackerEnabled() ? LocalStatusTracker.getPotionText() : null; }
 
     public static String getFpsText() {
         return isFpsEnabled() && MC.thePlayer != null ? "FPS " + Minecraft.getDebugFPS() : null;
