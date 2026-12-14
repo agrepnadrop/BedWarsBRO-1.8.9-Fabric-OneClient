@@ -26,6 +26,10 @@ public final class ClientCommandRouter {
             line("§e/bwbro generators §7— таймеры генераторов");
             line("§e/bwbro coords §7— координаты");
             line("§e/bwbro fps §7— счётчик FPS");
+            line("§e/bwbro items §7— счётчик ресурсов");
+            line("§e/bwbro potions §7— эффекты зелий");
+            line("§e/bwbro events §7— лента событий");
+            line("§e/bwbroshop §7— история покупок");
             line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
             line("§8§m--------------------------------");
             return true;

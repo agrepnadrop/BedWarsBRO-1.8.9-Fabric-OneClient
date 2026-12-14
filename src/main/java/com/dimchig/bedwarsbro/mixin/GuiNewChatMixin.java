@@ -1,6 +1,7 @@
 package com.dimchig.bedwarsbro.mixin;
 
 import com.dimchig.bedwarsbro.BedWarsMatchTracker;
+import com.dimchig.bedwarsbro.ClientFeatures;
 import net.minecraft.client.gui.GuiNewChat;
 import net.minecraft.util.IChatComponent;
 import org.spongepowered.asm.mixin.Mixin;
