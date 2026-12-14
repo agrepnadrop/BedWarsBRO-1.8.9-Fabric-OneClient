@@ -12,6 +12,8 @@ public final class ClientFeatures {
     private static final BedWarsBroConfig CONFIG = new BedWarsBroConfig();
     private static KeyBinding overlayKey;
     private static KeyBinding settingsKey;
+    private static Object timerWorld;
+    private static long timerStartedAt;
     private static boolean initialized;
 
     private ClientFeatures() {}
@@ -19,10 +21,8 @@ public final class ClientFeatures {
     public static void initialize() {
         if (initialized) return;
         CONFIG.load();
-        overlayKey = new KeyBinding("BedwarsBro: Toggle status overlay",
-                Keyboard.KEY_O, "BedwarsBro");
-        settingsKey = new KeyBinding("BedwarsBro: Open settings",
-                Keyboard.KEY_F8, "BedwarsBro");
+        overlayKey = new KeyBinding("BedwarsBro: Toggle status overlay", Keyboard.KEY_O, "BedwarsBro");
+        settingsKey = new KeyBinding("BedwarsBro: Open settings", Keyboard.KEY_F8, "BedwarsBro");
         KeyBinding[] old = MC.gameSettings.keyBindings;
         MC.gameSettings.keyBindings = Arrays.copyOf(old, old.length + 2);
         MC.gameSettings.keyBindings[old.length] = overlayKey;
@@ -31,11 +31,14 @@ public final class ClientFeatures {
     }
 
     public static void tick() {
-        if (!initialized || MC.thePlayer == null) return;
-        while (overlayKey.isPressed()) toggleOverlay();
-        while (settingsKey.isPressed()) {
-            MC.displayGuiScreen(new GuiBedwarsBroSettings());
+        if (!initialized) return;
+        if (MC.theWorld != timerWorld) {
+            timerWorld = MC.theWorld;
+            timerStartedAt = MC.theWorld == null ? 0L : System.currentTimeMillis();
         }
+        if (MC.thePlayer == null) return;
+        while (overlayKey.isPressed()) toggleOverlay();
+        while (settingsKey.isPressed()) MC.displayGuiScreen(new GuiBedwarsBroSettings());
     }
 
     public static void toggleOverlay() {
@@ -43,15 +46,22 @@ public final class ClientFeatures {
         CONFIG.save();
     }
 
-    public static boolean isOverlayEnabled() {
-        return initialized && CONFIG.overlayEnabled;
+    public static void toggleSessionTimer() {
+        CONFIG.sessionTimerEnabled = !CONFIG.sessionTimerEnabled;
+        CONFIG.save();
     }
 
-    public static boolean isOverlayVisible() {
-        return isOverlayEnabled() && MC.thePlayer != null;
-    }
+    public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
+    public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
+    public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
 
     public static String getOverlayText() {
         return "BedwarsBro 2.6 | OneClient port";
+    }
+
+    public static String getSessionTimerText() {
+        if (!isSessionTimerEnabled() || timerStartedAt == 0L || MC.thePlayer == null) return null;
+        long seconds = Math.max(0L, (System.currentTimeMillis() - timerStartedAt) / 1000L);
+        return String.format("Session %d:%02d", seconds / 60L, seconds % 60L);
     }
 }
