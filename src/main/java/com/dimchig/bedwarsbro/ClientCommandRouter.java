@@ -63,9 +63,8 @@ public final class ClientCommandRouter {
 
 
     /** Formats and sends only the text explicitly supplied by the user in this command. */
-    private static void sendRainbow(String command) {
-        String text = command.length() > "/bwrainbow".length()
-                ? command.substring("/bwrainbow".length()).trim() : "";
+    private static void sendRainbow(String command, String alias) {
+        String text = command.length() > alias.length() ? command.substring(alias.length()).trim() : "";
         if (text.isEmpty()) {
             line("§eИспользование: " + alias + " текст");
             return;
@@ -76,8 +75,8 @@ public final class ClientCommandRouter {
             line("§eДобавь текст после " + alias);
             return;
         }
-        String palette = BedWarsBroClient.CONFIG.rainbowPalette;
-        String style = BedWarsBroClient.CONFIG.rainbowStyle;
+        String palette = ClientFeatures.getRainbowPalette();
+        String style = ClientFeatures.getRainbowStyle();
         if (palette == null || palette.isEmpty()) palette = "c6eabd";
         final String[] colors = new String[palette.length()];
         for (int i = 0; i < palette.length(); i++) colors[i] = "§" + palette.charAt(i) + style;
@@ -132,9 +131,7 @@ public final class ClientCommandRouter {
             line("§cНекорректная палитра. Используй /rs help");
             return;
         }
-        BedWarsBroClient.CONFIG.rainbowPalette = palette;
-        BedWarsBroClient.CONFIG.rainbowStyle = style;
-        BedWarsBroClient.CONFIG.save();
+        ClientFeatures.setRainbowPalette(palette, style);
         line("§aПалитра сохранена: §f" + palette + (style.isEmpty() ? "" : "+" + style));
     }
 

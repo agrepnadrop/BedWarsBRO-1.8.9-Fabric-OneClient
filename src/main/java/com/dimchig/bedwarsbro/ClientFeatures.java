@@ -54,6 +54,14 @@ public final class ClientFeatures {
     public static void toggleEventFeed() { CONFIG.eventFeedEnabled = !CONFIG.eventFeedEnabled; CONFIG.save(); }
     public static void toggleWoolWarning() { CONFIG.woolWarningEnabled = !CONFIG.woolWarningEnabled; CONFIG.save(); }
 
+    public static String getRainbowPalette() { return CONFIG.rainbowPalette; }
+    public static String getRainbowStyle() { return CONFIG.rainbowStyle; }
+    public static void setRainbowPalette(String palette, String style) {
+        CONFIG.rainbowPalette = palette;
+        CONFIG.rainbowStyle = style;
+        CONFIG.save();
+    }
+
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
     public static boolean isMatchTimerEnabled() { return initialized && CONFIG.matchTimerEnabled; }
