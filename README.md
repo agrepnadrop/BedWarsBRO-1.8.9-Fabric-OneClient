@@ -11,6 +11,8 @@ Ornithe Calamus Gen 2.
 - Persistent configuration in `bedwarsbro.properties`.
 - HUD: local session clock, match clock, generator countdowns, coordinates and FPS.
 - Low-wool crosshair warning from the original `GuiCrosshairBlocks`: displays only the local held wool count (10 or fewer) when looking down in an active BedWars match; configurable in F8.
+- Singleplayer-only Godbridge angle helper: `/bwbro godbridge` smoothly aligns yaw to the nearest diagonal and pitch to 75 degrees; `/bwbro godbridge off` disables it.
+- Singleplayer-only bed scanner: `/bwbro bedscan` scans the local integrated world within 24 blocks horizontally and 8 vertically, then displays up to three nearest bed-block coordinates and distances; `/bwbro bedscan off` disables it. Both helpers forcibly reset when leaving singleplayer.
 - Match-state detection based on scoreboard team-name/suffix heuristic,
   with original Russian game-start and team-victory chat markers as additional signals.
 - Generator countdowns read from nearby server-provided armor-stand holograms.
@@ -28,8 +30,11 @@ HUD and purchase-history pieces have been ported in batches. Remaining work incl
 additional harmless hint/UI modules, minimap review, and broader settings coverage.
 Decompiled MCP/SRG references must be checked module by module against target mappings.
 
-Features intended to provide unfair multiplayer advantage, player tracking/ESP,
-automated aiming or anti-cheat evasion are intentionally excluded.
+The Godbridge angle helper and bed scanner are hard-gated to an integrated singleplayer
+world and disable themselves when a multiplayer server is joined. No aim or scanning
+feature is active on multiplayer servers. Other features intended to provide unfair
+multiplayer advantage, player tracking/ESP, automated combat aiming or anti-cheat
+evasion are intentionally excluded.
 
 The session clock measures local world session time. The match clock starts from
 the source project's BedWars scoreboard heuristic or explicit game-start chat
