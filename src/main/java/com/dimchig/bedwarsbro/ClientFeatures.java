@@ -52,6 +52,7 @@ public final class ClientFeatures {
     public static void toggleInventoryCounter() { CONFIG.inventoryCounterEnabled = !CONFIG.inventoryCounterEnabled; CONFIG.save(); }
     public static void togglePotionTracker() { CONFIG.potionTrackerEnabled = !CONFIG.potionTrackerEnabled; CONFIG.save(); }
     public static void toggleEventFeed() { CONFIG.eventFeedEnabled = !CONFIG.eventFeedEnabled; CONFIG.save(); }
+    public static void toggleWoolWarning() { CONFIG.woolWarningEnabled = !CONFIG.woolWarningEnabled; CONFIG.save(); }
 
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
@@ -62,9 +63,19 @@ public final class ClientFeatures {
     public static boolean isInventoryCounterEnabled() { return initialized && CONFIG.inventoryCounterEnabled; }
     public static boolean isPotionTrackerEnabled() { return initialized && CONFIG.potionTrackerEnabled; }
     public static boolean isEventFeedEnabled() { return initialized && CONFIG.eventFeedEnabled; }
+    public static boolean isWoolWarningEnabled() { return initialized && CONFIG.woolWarningEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
 
     public static String getOverlayText() { return "BedwarsBro 2.6 | OneClient port"; }
+
+    /** Warns only about the local player's own wool stack. */
+    public static String getWoolWarningText() {
+        if (!isWoolWarningEnabled() || MC.thePlayer == null || !BedWarsMatchTracker.isActive()) return null;
+        if (MC.thePlayer.rotationPitch < 60.0F) return null;
+        net.minecraft.item.ItemStack held = MC.thePlayer.getHeldItem();
+        if (held == null || held.getItem() != net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.wool)) return null;
+        return held.stackSize <= 10 ? "" + held.stackSize : null;
+    }
 
     public static String getSessionTimerText() {
         if (!isSessionTimerEnabled() || timerStartedAt == 0L || MC.thePlayer == null) return null;
