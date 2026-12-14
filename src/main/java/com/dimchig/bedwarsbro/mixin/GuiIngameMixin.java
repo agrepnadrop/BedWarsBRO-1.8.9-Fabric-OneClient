@@ -25,6 +25,15 @@ abstract class GuiIngameMixin {
                     centerX - mc.fontRendererObj.getStringWidth(woolWarning) / 2,
                     centerY - mc.fontRendererObj.FONT_HEIGHT - 5, 0xFFFF5555);
         }
+        String[] bedLines = ClientFeatures.getSingleplayerBedScanLines();
+        if (bedLines.length > 0) {
+            ScaledResolution scanResolution = new ScaledResolution(mc);
+            int scanY = scanResolution.getScaledHeight() - bedLines.length * 10 - 8;
+            for (String bedLine : bedLines) {
+                mc.fontRendererObj.drawStringWithShadow(bedLine, 6, scanY, 0xFF80FF80);
+                scanY += 10;
+            }
+        }
         if (!ClientFeatures.isOverlayVisible()) return;
         int y = 6;
         mc.fontRendererObj.drawStringWithShadow(ClientFeatures.getOverlayText(), 6, y, 0xFFFFFF);

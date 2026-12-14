@@ -36,6 +36,8 @@ public final class ClientCommandRouter {
             line("§e/bwbro potions §7— эффекты зелий");
             line("§e/bwbro events §7— лента событий");
             line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
+            line("§e/bwbro godbridge [off] §7— автоугол годбриджа (только синглплеер)");
+            line("§e/bwbro bedscan [off] §7— поиск кроватей (только синглплеер)");
             line("§e/bwbroshop §7— история покупок");
             line("§e/r текст §7— отправить радужное сообщение");
             line("§e/rs палитра §7— настроить цвета (/rs help)");
@@ -56,6 +58,26 @@ public final class ClientCommandRouter {
         if ("potions".equals(sub)) { ClientFeatures.togglePotionTracker(); line("§aЭффекты зелий: " + state(ClientFeatures.isPotionTrackerEnabled())); return true; }
         if ("events".equals(sub)) { ClientFeatures.toggleEventFeed(); line("§aЛента событий: " + state(ClientFeatures.isEventFeedEnabled())); return true; }
         if ("wool".equals(sub)) { ClientFeatures.toggleWoolWarning(); line("§aПредупреждение о шерсти: " + state(ClientFeatures.isWoolWarningEnabled())); return true; }
+        if ("godbridge".equals(sub)) {
+            boolean enabled = parts.length < 3 || !"off".equalsIgnoreCase(parts[2]);
+            if (!Minecraft.getMinecraft().isSingleplayer()) {
+                line("§cАвтоугол годбриджа доступен только в одиночном мире.");
+            } else {
+                SingleplayerAssist.setGodbridgeEnabled(enabled);
+                line("§aАвтоугол годбриджа: " + state(enabled));
+            }
+            return true;
+        }
+        if ("bedscan".equals(sub)) {
+            if (!Minecraft.getMinecraft().isSingleplayer()) {
+                line("§cСканер кроватей доступен только в одиночном мире.");
+            } else {
+                boolean enabled = parts.length < 3 || !"off".equalsIgnoreCase(parts[2]);
+                SingleplayerAssist.setBedScanEnabled(enabled);
+                line("§aСканер кроватей: " + state(enabled));
+            }
+            return true;
+        }
         line("§cНеизвестная команда. Напиши §e/bwbro help");
         return true;
     }
@@ -108,8 +130,8 @@ public final class ClientCommandRouter {
             line("§e/rs mirror §7— отзеркалить палитру");
             line("§e/rs rainbow §7— стандартная радуга");
             line("§eДопустимые коды: 0-9, a-f; стиль после +: l, m, n, o");
-            line("§7Сейчас: §f" + BedWarsBroClient.CONFIG.rainbowPalette
-                    + (BedWarsBroClient.CONFIG.rainbowStyle.isEmpty() ? "" : "+" + BedWarsBroClient.CONFIG.rainbowStyle));
+            line("§7Сейчас: §f" + ClientFeatures.getRainbowPalette()
+                    + (ClientFeatures.getRainbowStyle().isEmpty() ? "" : "+" + BedWarsBroClient.CONFIG.rainbowStyle));
             return;
         }
         String arg = parts[1].trim().toLowerCase(Locale.ROOT);

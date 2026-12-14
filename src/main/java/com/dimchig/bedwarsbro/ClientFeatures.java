@@ -38,6 +38,7 @@ public final class ClientFeatures {
         }
         BedWarsMatchTracker.tick();
         GeneratorTimerTracker.tick();
+        SingleplayerAssist.tick();
         if (MC.thePlayer == null) return;
         while (overlayKey.isPressed()) toggleOverlay();
         while (settingsKey.isPressed()) MC.displayGuiScreen(new GuiBedwarsBroSettings());
@@ -73,6 +74,9 @@ public final class ClientFeatures {
     public static boolean isEventFeedEnabled() { return initialized && CONFIG.eventFeedEnabled; }
     public static boolean isWoolWarningEnabled() { return initialized && CONFIG.woolWarningEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
+
+    public static String[] getSingleplayerBedScanLines() { return SingleplayerAssist.getBedScanLines(); }
+    public static boolean isSingleplayerAssistActive() { return SingleplayerAssist.isActive(); }
 
     public static String getOverlayText() { return "BedwarsBro 2.6 | OneClient port"; }
 
