@@ -12,6 +12,10 @@ public final class ClientCommandRouter {
         if (message == null || !message.startsWith("/")) return false;
         String first = message.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
         if (first.equals("/bwbroshop")) { PurchaseHistoryTracker.showSummary(); return true; }
+        if (first.equals("/bwf") || first.equals("/bwmute")) {
+            handleNameList(first.equals("/bwf"), message.trim().split("\\s+"));
+            return true;
+        }
         String[] parts = message.trim().split("\\s+");
         String command = parts[0].toLowerCase(Locale.ROOT);
         if (!command.equals("/bwbro") && !command.equals("/bedwarswbro") && !command.equals("/bro")) return false;
@@ -31,6 +35,8 @@ public final class ClientCommandRouter {
             line("§e/bwbro events §7— лента событий");
             line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
             line("§e/bwbroshop §7— история покупок");
+            line("§e/bwf add|remove|list [ник] §7— локальный список друзей");
+            line("§e/bwmute add|remove|list [ник] §7— список локальных mute-меток");
             line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
             line("§8§m--------------------------------");
             return true;
@@ -48,6 +54,25 @@ public final class ClientCommandRouter {
         if ("wool".equals(sub)) { ClientFeatures.toggleWoolWarning(); line("§aПредупреждение о шерсти: " + state(ClientFeatures.isWoolWarningEnabled())); return true; }
         line("§cНеизвестная команда. Напиши §e/bwbro help");
         return true;
+    }
+
+
+    private static void handleNameList(boolean friends, String[] parts) {
+        String kind = friends ? "друзей" : "mute-меток";
+        if (parts.length == 1 || "list".equalsIgnoreCase(parts[1])) {
+            java.util.List<String> names = LocalNameLists.list(friends);
+            line("§6BedwarsBro §8» §fСписок " + kind + ": " + (names.isEmpty() ? "§7пуст" : ""));
+            for (String name : names) line("§8 • §f" + name);
+            return;
+        }
+        if (parts.length != 3 || (!"add".equalsIgnoreCase(parts[1]) && !"remove".equalsIgnoreCase(parts[1]))) {
+            line("§eИспользование: " + (friends ? "/bwf" : "/bwmute") + " add|remove|list [ник]");
+            return;
+        }
+        boolean add = "add".equalsIgnoreCase(parts[1]);
+        boolean changed = add ? LocalNameLists.add(friends, parts[2]) : LocalNameLists.remove(friends, parts[2]);
+        line(changed ? "§aЗапись " + (add ? "добавлена" : "удалена") + ": §f" + parts[2]
+                     : "§eСписок не изменён: §f" + parts[2] + " §7(уже есть или отсутствует)");
     }
 
     private static String state(boolean enabled) { return enabled ? "включены" : "выключены"; }
