@@ -6,11 +6,13 @@ import java.io.FileOutputStream;
 import java.util.Properties;
 import net.minecraft.client.Minecraft;
 
-/** Small user config replacing the Forge Configuration dependency. */
+/** Client-side settings persisted independently of Forge configuration. */
 public final class BedWarsBroConfig {
     private static final String FILE_NAME = "bedwarsbro.properties";
     public boolean overlayEnabled;
     public boolean sessionTimerEnabled = true;
+    public boolean coordinatesEnabled = true;
+    public boolean fpsEnabled = true;
 
     public void load() {
         File file = getFile();
@@ -20,6 +22,8 @@ public final class BedWarsBroConfig {
             values.load(in);
             overlayEnabled = Boolean.parseBoolean(values.getProperty("overlay.enabled", "false"));
             sessionTimerEnabled = Boolean.parseBoolean(values.getProperty("timer.session.enabled", "true"));
+            coordinatesEnabled = Boolean.parseBoolean(values.getProperty("hud.coordinates.enabled", "true"));
+            fpsEnabled = Boolean.parseBoolean(values.getProperty("hud.fps.enabled", "true"));
         } catch (Exception e) {
             BedWarsBroClient.LOGGER.warn("Could not read BedwarsBro config; using defaults.", e);
         }
@@ -29,6 +33,8 @@ public final class BedWarsBroConfig {
         Properties values = new Properties();
         values.setProperty("overlay.enabled", Boolean.toString(overlayEnabled));
         values.setProperty("timer.session.enabled", Boolean.toString(sessionTimerEnabled));
+        values.setProperty("hud.coordinates.enabled", Boolean.toString(coordinatesEnabled));
+        values.setProperty("hud.fps.enabled", Boolean.toString(fpsEnabled));
         try (FileOutputStream out = new FileOutputStream(getFile())) {
             values.store(out, "BedwarsBro client settings");
         } catch (Exception e) {

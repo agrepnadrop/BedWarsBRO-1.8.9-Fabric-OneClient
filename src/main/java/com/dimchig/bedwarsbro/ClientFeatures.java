@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 
-/** Native 1.8.9 client features replacing Forge keybind/event registration. */
+/** Native 1.8.9 client feature pack. */
 public final class ClientFeatures {
     private static final Minecraft MC = Minecraft.getMinecraft();
     private static final BedWarsBroConfig CONFIG = new BedWarsBroConfig();
@@ -41,27 +41,32 @@ public final class ClientFeatures {
         while (settingsKey.isPressed()) MC.displayGuiScreen(new GuiBedwarsBroSettings());
     }
 
-    public static void toggleOverlay() {
-        CONFIG.overlayEnabled = !CONFIG.overlayEnabled;
-        CONFIG.save();
-    }
-
-    public static void toggleSessionTimer() {
-        CONFIG.sessionTimerEnabled = !CONFIG.sessionTimerEnabled;
-        CONFIG.save();
-    }
+    public static void toggleOverlay() { CONFIG.overlayEnabled = !CONFIG.overlayEnabled; CONFIG.save(); }
+    public static void toggleSessionTimer() { CONFIG.sessionTimerEnabled = !CONFIG.sessionTimerEnabled; CONFIG.save(); }
+    public static void toggleCoordinates() { CONFIG.coordinatesEnabled = !CONFIG.coordinatesEnabled; CONFIG.save(); }
+    public static void toggleFps() { CONFIG.fpsEnabled = !CONFIG.fpsEnabled; CONFIG.save(); }
 
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
+    public static boolean isCoordinatesEnabled() { return initialized && CONFIG.coordinatesEnabled; }
+    public static boolean isFpsEnabled() { return initialized && CONFIG.fpsEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
 
-    public static String getOverlayText() {
-        return "BedwarsBro 2.6 | OneClient port";
-    }
+    public static String getOverlayText() { return "BedwarsBro 2.6 | OneClient port"; }
 
     public static String getSessionTimerText() {
         if (!isSessionTimerEnabled() || timerStartedAt == 0L || MC.thePlayer == null) return null;
         long seconds = Math.max(0L, (System.currentTimeMillis() - timerStartedAt) / 1000L);
         return String.format("Session %d:%02d", seconds / 60L, seconds % 60L);
+    }
+
+    public static String getCoordinatesText() {
+        if (!isCoordinatesEnabled() || MC.thePlayer == null) return null;
+        return String.format("XYZ %.1f / %.1f / %.1f",
+                MC.thePlayer.posX, MC.thePlayer.getEntityBoundingBox().minY, MC.thePlayer.posZ);
+    }
+
+    public static String getFpsText() {
+        return isFpsEnabled() && MC.thePlayer != null ? "FPS " + Minecraft.getDebugFPS() : null;
     }
 }
