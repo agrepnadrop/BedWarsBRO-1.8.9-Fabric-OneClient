@@ -18,6 +18,8 @@ public final class BedWarsBroConfig {
     public boolean potionTrackerEnabled = true;
     public boolean eventFeedEnabled = true;
     public boolean woolWarningEnabled = true;
+    public String rainbowPalette = "c6eabd";
+    public String rainbowStyle = "";
 
     public void load() {
         File file = getFile();
@@ -35,6 +37,8 @@ public final class BedWarsBroConfig {
             potionTrackerEnabled = Boolean.parseBoolean(values.getProperty("hud.potions.enabled", "true"));
             eventFeedEnabled = Boolean.parseBoolean(values.getProperty("hud.events.enabled", "true"));
             woolWarningEnabled = Boolean.parseBoolean(values.getProperty("hud.woolwarning.enabled", "true"));
+            rainbowPalette = values.getProperty("chat.rainbow.palette", "c6eabd");
+            rainbowStyle = values.getProperty("chat.rainbow.style", "");
         } catch (Exception e) {
             BedWarsBroClient.LOGGER.warn("Could not read BedwarsBro config; using defaults.", e);
         }
@@ -52,6 +56,8 @@ public final class BedWarsBroConfig {
         values.setProperty("hud.potions.enabled", Boolean.toString(potionTrackerEnabled));
         values.setProperty("hud.events.enabled", Boolean.toString(eventFeedEnabled));
         values.setProperty("hud.woolwarning.enabled", Boolean.toString(woolWarningEnabled));
+        values.setProperty("chat.rainbow.palette", rainbowPalette);
+        values.setProperty("chat.rainbow.style", rainbowStyle);
         try (FileOutputStream out = new FileOutputStream(getFile())) {
             values.store(out, "BedwarsBro client settings");
         } catch (Exception e) {

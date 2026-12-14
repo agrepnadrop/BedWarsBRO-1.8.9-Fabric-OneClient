@@ -12,7 +12,8 @@ public final class ClientCommandRouter {
         if (message == null || !message.startsWith("/")) return false;
         String first = message.trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
         if (first.equals("/bwbroshop")) { PurchaseHistoryTracker.showSummary(); return true; }
-        if (first.equals("/bwrainbow")) { sendRainbow(message.trim()); return true; }
+        if (first.equals("/bwrainbow") || first.equals("/r")) { sendRainbow(message.trim(), first); return true; }
+        if (first.equals("/rs")) { setRainbowPalette(message.trim()); return true; }
         if (first.equals("/bwf") || first.equals("/bwmute")) {
             handleNameList(first.equals("/bwf"), message.trim().split("\\s+"));
             return true;
@@ -36,7 +37,8 @@ public final class ClientCommandRouter {
             line("§e/bwbro events §7— лента событий");
             line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
             line("§e/bwbroshop §7— история покупок");
-            line("§e/bwrainbow текст §7— отправить сообщение с чередующимися цветами");
+            line("§e/r текст §7— отправить радужное сообщение");
+            line("§e/rs палитра §7— настроить цвета (/rs help)");
             line("§e/bwf add|remove|list [ник] §7— локальный список друзей");
             line("§e/bwmute add|remove|list [ник] §7— список локальных mute-меток");
             line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
@@ -65,16 +67,20 @@ public final class ClientCommandRouter {
         String text = command.length() > "/bwrainbow".length()
                 ? command.substring("/bwrainbow".length()).trim() : "";
         if (text.isEmpty()) {
-            line("§eИспользование: /bwrainbow текст");
+            line("§eИспользование: " + alias + " текст");
             return;
         }
         boolean global = text.startsWith("!");
         if (global) text = text.substring(1).trim();
         if (text.isEmpty()) {
-            line("§eДобавь текст после /bwrainbow");
+            line("§eДобавь текст после " + alias);
             return;
         }
-        final String[] colors = {"§c", "§6", "§e", "§a", "§b", "§9", "§d"};
+        String palette = BedWarsBroClient.CONFIG.rainbowPalette;
+        String style = BedWarsBroClient.CONFIG.rainbowStyle;
+        if (palette == null || palette.isEmpty()) palette = "c6eabd";
+        final String[] colors = new String[palette.length()];
+        for (int i = 0; i < palette.length(); i++) colors[i] = "§" + palette.charAt(i) + style;
         StringBuilder formatted = new StringBuilder();
         int color = 0;
         for (int i = 0; i < text.length(); i++) {
@@ -91,6 +97,45 @@ public final class ClientCommandRouter {
         }
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.thePlayer != null) mc.thePlayer.sendChatMessage(outgoing);
+    }
+
+
+    private static void setRainbowPalette(String command) {
+        String[] parts = command.split("\\s+", 2);
+        if (parts.length == 1 || "help".equalsIgnoreCase(parts[1])) {
+            line("§e/rs c6eabd §7— задать последовательность цветов");
+            line("§e/rs add код §7— добавить цвета");
+            line("§e/rs remove код §7— убрать цвета");
+            line("§e/rs mirror §7— отзеркалить палитру");
+            line("§e/rs rainbow §7— стандартная радуга");
+            line("§eДопустимые коды: 0-9, a-f; стиль после +: l, m, n, o");
+            line("§7Сейчас: §f" + BedWarsBroClient.CONFIG.rainbowPalette
+                    + (BedWarsBroClient.CONFIG.rainbowStyle.isEmpty() ? "" : "+" + BedWarsBroClient.CONFIG.rainbowStyle));
+            return;
+        }
+        String arg = parts[1].trim().toLowerCase(Locale.ROOT);
+        String palette = BedWarsBroClient.CONFIG.rainbowPalette;
+        String style = BedWarsBroClient.CONFIG.rainbowStyle;
+        if ("rainbow".equals(arg)) { palette = "c6eabd"; style = ""; }
+        else if ("mirror".equals(arg)) { palette = new StringBuilder(palette).reverse().toString(); }
+        else if (arg.startsWith("add ")) { palette += arg.substring(4).replace("+", ""); }
+        else if (arg.startsWith("remove ")) {
+            String remove = arg.substring(7).replace("+", "");
+            for (int i = 0; i < remove.length(); i++) palette = palette.replace(String.valueOf(remove.charAt(i)), "");
+        } else {
+            String[] split = arg.split("\\+", 2);
+            palette = split[0];
+            style = split.length > 1 ? split[1] : "";
+        }
+        if (palette.isEmpty() || palette.length() > 16 || !palette.matches("[0-9a-f]+")
+                || !style.matches("[lmno]*")) {
+            line("§cНекорректная палитра. Используй /rs help");
+            return;
+        }
+        BedWarsBroClient.CONFIG.rainbowPalette = palette;
+        BedWarsBroClient.CONFIG.rainbowStyle = style;
+        BedWarsBroClient.CONFIG.save();
+        line("§aПалитра сохранена: §f" + palette + (style.isEmpty() ? "" : "+" + style));
     }
 
     private static void handleNameList(boolean friends, String[] parts) {
