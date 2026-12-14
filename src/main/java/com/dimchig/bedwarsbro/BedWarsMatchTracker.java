@@ -16,6 +16,7 @@ public final class BedWarsMatchTracker {
     private static boolean active;
     private static long startedAt;
     private static long lastCheck;
+    private static long chatStartGraceUntil;
 
     private BedWarsMatchTracker() {}
 
@@ -24,6 +25,7 @@ public final class BedWarsMatchTracker {
         if (mc.theWorld == null || mc.thePlayer == null) {
             active = false;
             startedAt = 0L;
+            chatStartGraceUntil = 0L;
             lastCheck = 0L;
             return;
         }
@@ -31,9 +33,11 @@ public final class BedWarsMatchTracker {
         if (now - lastCheck < 500L) return;
         lastCheck = now;
         boolean detected = hasBedWarsTeams(mc.theWorld.getScoreboard());
-        if (detected && !active) startedAt = now;
-        if (!detected) startedAt = 0L;
-        active = detected;
+        boolean inGrace = active && now < chatStartGraceUntil;
+        boolean nextActive = detected || inGrace;
+        if (nextActive && !active) startedAt = now;
+        if (!nextActive) startedAt = 0L;
+        active = nextActive;
     }
 
     /** Called from the chat hook for the original server's explicit game-start/end messages. */
@@ -43,6 +47,7 @@ public final class BedWarsMatchTracker {
         if (plain.contains("Защити свою кровать и сломай чужие кровати.")) {
             if (!active) startedAt = System.currentTimeMillis();
             active = true;
+            chatStartGraceUntil = System.currentTimeMillis() + 5000L;
         } else if (plain.contains("Победила команда -")) {
             active = false;
             startedAt = 0L;

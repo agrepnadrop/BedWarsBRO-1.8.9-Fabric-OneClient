@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GuiNewChat.class)
 abstract class GuiNewChatMixin {
-    @Inject(method = "printChatMessage(IChatComponent)V", at = @At("HEAD"))
+    @Inject(method = "printChatMessage(Lnet/minecraft/util/IChatComponent;)V", at = @At("HEAD"))
     private void bedwarsbro$trackMatchMessages(IChatComponent component, CallbackInfo ci) {
         if (component != null) BedWarsMatchTracker.onChat(component.getFormattedText());
     }
