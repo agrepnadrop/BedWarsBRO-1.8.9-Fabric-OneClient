@@ -3,6 +3,7 @@ package com.dimchig.bedwarsbro.mixin;
 import com.dimchig.bedwarsbro.ClientFeatures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiIngame;
+import net.minecraft.client.gui.ScaledResolution;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,15 +16,16 @@ abstract class GuiIngameMixin {
 
     @Inject(method = "renderGameOverlay(F)V", at = @At("TAIL"))
     private void bedwarsbro$renderOverlay(float partialTicks, CallbackInfo ci) {
-        if (!ClientFeatures.isOverlayVisible()) return;
         String woolWarning = ClientFeatures.getWoolWarningText();
         if (woolWarning != null) {
-            int centerX = mc.displayWidth / 2 / 2;
-            int centerY = mc.displayHeight / 2 / 2;
+            ScaledResolution resolution = new ScaledResolution(mc);
+            int centerX = resolution.getScaledWidth() / 2;
+            int centerY = resolution.getScaledHeight() / 2;
             mc.fontRendererObj.drawStringWithShadow(woolWarning,
                     centerX - mc.fontRendererObj.getStringWidth(woolWarning) / 2,
                     centerY - mc.fontRendererObj.FONT_HEIGHT - 5, 0xFFFF5555);
         }
+        if (!ClientFeatures.isOverlayVisible()) return;
         int y = 6;
         mc.fontRendererObj.drawStringWithShadow(ClientFeatures.getOverlayText(), 6, y, 0xFFFFFF);
         y += 11;

@@ -29,6 +29,7 @@ public final class ClientCommandRouter {
             line("§e/bwbro items §7— счётчик ресурсов");
             line("§e/bwbro potions §7— эффекты зелий");
             line("§e/bwbro events §7— лента событий");
+            line("§e/bwbro wool §7— предупреждение о малом запасе шерсти");
             line("§e/bwbroshop §7— история покупок");
             line("§7Клавиши: §eO §7— HUD, §eF8 §7— настройки");
             line("§8§m--------------------------------");
@@ -44,6 +45,7 @@ public final class ClientCommandRouter {
         if ("items".equals(sub)) { ClientFeatures.toggleInventoryCounter(); line("§aСчетчик предметов: " + state(ClientFeatures.isInventoryCounterEnabled())); return true; }
         if ("potions".equals(sub)) { ClientFeatures.togglePotionTracker(); line("§aЭффекты зелий: " + state(ClientFeatures.isPotionTrackerEnabled())); return true; }
         if ("events".equals(sub)) { ClientFeatures.toggleEventFeed(); line("§aЛента событий: " + state(ClientFeatures.isEventFeedEnabled())); return true; }
+        if ("wool".equals(sub)) { ClientFeatures.toggleWoolWarning(); line("§aПредупреждение о шерсти: " + state(ClientFeatures.isWoolWarningEnabled())); return true; }
         line("§cНеизвестная команда. Напиши §e/bwbro help");
         return true;
     }
