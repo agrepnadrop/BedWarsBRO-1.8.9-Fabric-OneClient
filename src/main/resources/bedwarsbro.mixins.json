@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dimchig.bedwarsbro.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "bedwarsbro.refmap.json",
+  "client": [
+    "MinecraftLifecycleMixin",
+    "GuiIngameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
