@@ -60,6 +60,33 @@ public final class LocalNameLists {
         return removed && save(friends, names);
     }
 
+
+    /** True when a visible chat sender matches a locally muted name or wildcard. */
+    public static synchronized boolean isMuted(String playerName) {
+        if (playerName == null || playerName.trim().isEmpty()) return false;
+        String candidate = playerName.trim().toLowerCase(Locale.ROOT);
+        for (String entry : list(false)) {
+            String rule = entry.toLowerCase(Locale.ROOT);
+            if ("*".equals(rule)) return true;
+            if (rule.endsWith("*")) {
+                String fragment = rule.substring(0, rule.length() - 1).trim();
+                if (!fragment.isEmpty() && candidate.contains(fragment)) return true;
+            } else if (candidate.equals(rule)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Friends are exempt from the local mute filter, matching the recovered client behavior. */
+    public static synchronized boolean isFriend(String playerName) {
+        if (playerName == null) return false;
+        for (String entry : list(true)) {
+            if (entry.equalsIgnoreCase(playerName.trim())) return true;
+        }
+        return false;
+    }
+
     private static String normalize(String value, boolean allowWildcard) {
         if (value == null) return null;
         String name = value.trim();
