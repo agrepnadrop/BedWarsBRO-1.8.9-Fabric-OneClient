@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 
 public final class GuiBedwarsBroSettings extends GuiScreen {
-    private GuiButton overlayButton, sessionButton, matchButton, generatorButton, coordinatesButton, fpsButton;
+    private GuiButton overlayButton, sessionButton, matchButton, generatorButton, coordinatesButton, fpsButton, inventoryButton, potionButton;
 
     @Override
     public void initGui() {
@@ -18,12 +18,16 @@ public final class GuiBedwarsBroSettings extends GuiScreen {
         generatorButton = new GuiButton(5, x, y + 69, 200, 20, generatorLabel());
         coordinatesButton = new GuiButton(6, x, y + 92, 200, 20, coordinatesLabel());
         fpsButton = new GuiButton(7, x, y + 115, 200, 20, fpsLabel());
+        inventoryButton = new GuiButton(8, x, y + 138, 200, 20, inventoryLabel());
+        potionButton = new GuiButton(9, x, y + 161, 200, 20, potionLabel());
         buttonList.add(overlayButton);
         buttonList.add(sessionButton);
         buttonList.add(matchButton);
         buttonList.add(generatorButton);
         buttonList.add(coordinatesButton);
         buttonList.add(fpsButton);
+        buttonList.add(inventoryButton);
+        buttonList.add(potionButton);
         buttonList.add(new GuiButton(2, x, y + 145, 200, 20, "Done"));
     }
 
@@ -33,6 +37,8 @@ public final class GuiBedwarsBroSettings extends GuiScreen {
     private String generatorLabel() { return "Generator timers: " + (ClientFeatures.isGeneratorTimersEnabled() ? "ON" : "OFF"); }
     private String coordinatesLabel() { return "Coordinates: " + (ClientFeatures.isCoordinatesEnabled() ? "ON" : "OFF"); }
     private String fpsLabel() { return "FPS counter: " + (ClientFeatures.isFpsEnabled() ? "ON" : "OFF"); }
+    private String inventoryLabel() { return "Inventory counter: " + (ClientFeatures.isInventoryCounterEnabled() ? "ON" : "OFF"); }
+    private String potionLabel() { return "Potion tracker: " + (ClientFeatures.isPotionTrackerEnabled() ? "ON" : "OFF"); }
 
     @Override
     protected void actionPerformed(GuiButton button) {
@@ -44,6 +50,8 @@ public final class GuiBedwarsBroSettings extends GuiScreen {
             case 5: ClientFeatures.toggleGeneratorTimers(); generatorButton.displayString = generatorLabel(); break;
             case 6: ClientFeatures.toggleCoordinates(); coordinatesButton.displayString = coordinatesLabel(); break;
             case 7: ClientFeatures.toggleFps(); fpsButton.displayString = fpsLabel(); break;
+            case 8: ClientFeatures.toggleInventoryCounter(); inventoryButton.displayString = inventoryLabel(); break;
+            case 9: ClientFeatures.togglePotionTracker(); potionButton.displayString = potionLabel(); break;
             case 2: mc.displayGuiScreen(null); break;
             default: break;
         }
