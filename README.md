@@ -16,16 +16,17 @@ Ornithe Calamus Gen 2.
 - Generator countdowns read from nearby server-provided armor-stand holograms.
 - Local client command aliases from the recovered `CommandModHelp`: `/bwbro`,
   `/bedwarswbro`, and `/bro`. Includes help and local HUD/timer/settings toggles.
-- Command router intercepts only these three local aliases; all other chat commands
-  are passed through to the server unchanged.
+- Local friends and mute-name lists: `/bwf add|remove|list` and `/bwmute add|remove|list`.
+- Local mute filter suppresses matching visible chat sender lines; friend names are exempt.
+- Purchase history from visible server purchase confirmations via `/bwbroshop`.
+- User-triggered rainbow chat: `/r текст` (or `/bwrainbow текст`) and persistent palette controls with `/rs`; no automatic message queue or background chat sending.
 
 ## Migration status
 
-The recovered upstream Forge project has 83 Java files. This batch replaces the
-Forge client-command registration for the safe help/settings subset. Remaining
-work includes the original friends/mute/shop/history command logic, hint modules,
-minimap, chat formatting/listeners and settings coverage. Decompiled MCP/SRG
-references must be checked module by module against target mappings.
+The recovered upstream Forge project has 83 Java files. Safe local command, chat,
+HUD and purchase-history pieces have been ported in batches. Remaining work includes
+additional harmless hint/UI modules, minimap review, and broader settings coverage.
+Decompiled MCP/SRG references must be checked module by module against target mappings.
 
 Features intended to provide unfair multiplayer advantage, player tracking/ESP,
 automated aiming or anti-cheat evasion are intentionally excluded.
