@@ -10,7 +10,8 @@ Ornithe Calamus Gen 2.
 - Native keybind registration without Forge ClientRegistry.
 - Status overlay, toggled with **O**.
 - Native non-pausing settings screen, opened with **F8**.
-- Persistent configuration in `bedwarsbro.properties` in the Minecraft game directory.
+- Persistent configuration in `bedwarsbro.properties`.
+- Local session clock, enabled by default and configurable in settings. It measures time since the current world was loaded; it is not a server-verified BedWars match timer.
 
 ## Still to migrate
 
