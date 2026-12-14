@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "bedwarsbro",
+  "version": "${version}",
+  "name": "BedwarsBro",
+  "authors": ["agrepnadrop"],
+  "description": "BedwarsBro client mod port for Minecraft 1.8.9 / OneClient.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.dimchig.bedwarsbro.BedWarsBroClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.8.9",
+    "java": ">=25"
+  }
+}
