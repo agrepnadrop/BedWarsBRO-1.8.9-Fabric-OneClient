@@ -131,12 +131,12 @@ public final class ClientCommandRouter {
             line("§e/rs rainbow §7— стандартная радуга");
             line("§eДопустимые коды: 0-9, a-f; стиль после +: l, m, n, o");
             line("§7Сейчас: §f" + ClientFeatures.getRainbowPalette()
-                    + (ClientFeatures.getRainbowStyle().isEmpty() ? "" : "+" + BedWarsBroClient.CONFIG.rainbowStyle));
+                    + (ClientFeatures.getRainbowStyle().isEmpty() ? "" : "+" + ClientFeatures.getRainbowStyle()));
             return;
         }
         String arg = parts[1].trim().toLowerCase(Locale.ROOT);
-        String palette = BedWarsBroClient.CONFIG.rainbowPalette;
-        String style = BedWarsBroClient.CONFIG.rainbowStyle;
+        String palette = ClientFeatures.getRainbowPalette();
+        String style = ClientFeatures.getRainbowStyle();
         if ("rainbow".equals(arg)) { palette = "c6eabd"; style = ""; }
         else if ("mirror".equals(arg)) { palette = new StringBuilder(palette).reverse().toString(); }
         else if (arg.startsWith("add ")) { palette += arg.substring(4).replace("+", ""); }
