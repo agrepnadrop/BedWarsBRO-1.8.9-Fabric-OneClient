@@ -6,11 +6,12 @@ import java.io.FileOutputStream;
 import java.util.Properties;
 import net.minecraft.client.Minecraft;
 
-/** Client-side settings persisted independently of Forge configuration. */
 public final class BedWarsBroConfig {
     private static final String FILE_NAME = "bedwarsbro.properties";
     public boolean overlayEnabled;
     public boolean sessionTimerEnabled = true;
+    public boolean matchTimerEnabled = true;
+    public boolean generatorTimersEnabled = true;
     public boolean coordinatesEnabled = true;
     public boolean fpsEnabled = true;
 
@@ -22,6 +23,8 @@ public final class BedWarsBroConfig {
             values.load(in);
             overlayEnabled = Boolean.parseBoolean(values.getProperty("overlay.enabled", "false"));
             sessionTimerEnabled = Boolean.parseBoolean(values.getProperty("timer.session.enabled", "true"));
+            matchTimerEnabled = Boolean.parseBoolean(values.getProperty("timer.match.enabled", "true"));
+            generatorTimersEnabled = Boolean.parseBoolean(values.getProperty("timer.generators.enabled", "true"));
             coordinatesEnabled = Boolean.parseBoolean(values.getProperty("hud.coordinates.enabled", "true"));
             fpsEnabled = Boolean.parseBoolean(values.getProperty("hud.fps.enabled", "true"));
         } catch (Exception e) {
@@ -33,6 +36,8 @@ public final class BedWarsBroConfig {
         Properties values = new Properties();
         values.setProperty("overlay.enabled", Boolean.toString(overlayEnabled));
         values.setProperty("timer.session.enabled", Boolean.toString(sessionTimerEnabled));
+        values.setProperty("timer.match.enabled", Boolean.toString(matchTimerEnabled));
+        values.setProperty("timer.generators.enabled", Boolean.toString(generatorTimersEnabled));
         values.setProperty("hud.coordinates.enabled", Boolean.toString(coordinatesEnabled));
         values.setProperty("hud.fps.enabled", Boolean.toString(fpsEnabled));
         try (FileOutputStream out = new FileOutputStream(getFile())) {

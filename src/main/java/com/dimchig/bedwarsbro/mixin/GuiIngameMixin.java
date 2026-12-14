@@ -19,17 +19,19 @@ abstract class GuiIngameMixin {
         int y = 6;
         mc.fontRendererObj.drawStringWithShadow(ClientFeatures.getOverlayText(), 6, y, 0xFFFFFF);
         y += 11;
-        String timer = ClientFeatures.getSessionTimerText();
-        if (timer != null) {
-            mc.fontRendererObj.drawStringWithShadow(timer, 6, y, 0xB0FFB0);
-            y += 11;
+        String[] lines = new String[] {
+            ClientFeatures.getMatchTimerText(),
+            ClientFeatures.getSessionTimerText(),
+            ClientFeatures.getGeneratorTimersText(),
+            ClientFeatures.getCoordinatesText(),
+            ClientFeatures.getFpsText()
+        };
+        int[] colors = new int[] {0x80D8FF, 0xB0FFB0, 0xFFD080, 0xFFFFFF, 0xFFFF80};
+        for (int i = 0; i < lines.length; i++) {
+            if (lines[i] != null) {
+                mc.fontRendererObj.drawStringWithShadow(lines[i], 6, y, colors[i]);
+                y += 11;
+            }
         }
-        String coordinates = ClientFeatures.getCoordinatesText();
-        if (coordinates != null) {
-            mc.fontRendererObj.drawStringWithShadow(coordinates, 6, y, 0xFFFFFF);
-            y += 11;
-        }
-        String fps = ClientFeatures.getFpsText();
-        if (fps != null) mc.fontRendererObj.drawStringWithShadow(fps, 6, y, 0xFFFF80);
     }
 }

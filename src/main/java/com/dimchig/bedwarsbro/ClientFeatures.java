@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 
-/** Native 1.8.9 client feature pack. */
 public final class ClientFeatures {
     private static final Minecraft MC = Minecraft.getMinecraft();
     private static final BedWarsBroConfig CONFIG = new BedWarsBroConfig();
@@ -36,6 +35,8 @@ public final class ClientFeatures {
             timerWorld = MC.theWorld;
             timerStartedAt = MC.theWorld == null ? 0L : System.currentTimeMillis();
         }
+        BedWarsMatchTracker.tick();
+        GeneratorTimerTracker.tick();
         if (MC.thePlayer == null) return;
         while (overlayKey.isPressed()) toggleOverlay();
         while (settingsKey.isPressed()) MC.displayGuiScreen(new GuiBedwarsBroSettings());
@@ -43,11 +44,15 @@ public final class ClientFeatures {
 
     public static void toggleOverlay() { CONFIG.overlayEnabled = !CONFIG.overlayEnabled; CONFIG.save(); }
     public static void toggleSessionTimer() { CONFIG.sessionTimerEnabled = !CONFIG.sessionTimerEnabled; CONFIG.save(); }
+    public static void toggleMatchTimer() { CONFIG.matchTimerEnabled = !CONFIG.matchTimerEnabled; CONFIG.save(); }
+    public static void toggleGeneratorTimers() { CONFIG.generatorTimersEnabled = !CONFIG.generatorTimersEnabled; CONFIG.save(); }
     public static void toggleCoordinates() { CONFIG.coordinatesEnabled = !CONFIG.coordinatesEnabled; CONFIG.save(); }
     public static void toggleFps() { CONFIG.fpsEnabled = !CONFIG.fpsEnabled; CONFIG.save(); }
 
     public static boolean isOverlayEnabled() { return initialized && CONFIG.overlayEnabled; }
     public static boolean isSessionTimerEnabled() { return initialized && CONFIG.sessionTimerEnabled; }
+    public static boolean isMatchTimerEnabled() { return initialized && CONFIG.matchTimerEnabled; }
+    public static boolean isGeneratorTimersEnabled() { return initialized && CONFIG.generatorTimersEnabled; }
     public static boolean isCoordinatesEnabled() { return initialized && CONFIG.coordinatesEnabled; }
     public static boolean isFpsEnabled() { return initialized && CONFIG.fpsEnabled; }
     public static boolean isOverlayVisible() { return isOverlayEnabled() && MC.thePlayer != null; }
@@ -58,6 +63,14 @@ public final class ClientFeatures {
         if (!isSessionTimerEnabled() || timerStartedAt == 0L || MC.thePlayer == null) return null;
         long seconds = Math.max(0L, (System.currentTimeMillis() - timerStartedAt) / 1000L);
         return String.format("Session %d:%02d", seconds / 60L, seconds % 60L);
+    }
+
+    public static String getMatchTimerText() {
+        return isMatchTimerEnabled() ? BedWarsMatchTracker.getElapsedText() : null;
+    }
+
+    public static String getGeneratorTimersText() {
+        return isGeneratorTimersEnabled() ? GeneratorTimerTracker.getText() : null;
     }
 
     public static String getCoordinatesText() {

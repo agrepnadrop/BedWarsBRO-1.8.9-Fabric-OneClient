@@ -3,28 +3,33 @@
 Target: Minecraft 1.8.9, OneClient 2.14.1, Fabric Loader 0.20.1,
 Ornithe Calamus Gen 2.
 
-## Migrated feature batch
+## Migrated feature batches
 
 - Ornithe/Ploceus build scaffold and Fabric client entrypoint.
 - Minecraft lifecycle/tick mixins and native keybind registration.
 - Settings screen on **F8**, status overlay toggle on **O**.
 - Persistent configuration in `bedwarsbro.properties`.
-- Session clock since current world load.
-- HUD coordinates (X/Y/Z) and FPS counter, each independently configurable.
-- All four HUD/settings switches are stored across restarts.
+- HUD: local session clock, match clock, generator countdowns, coordinates and FPS.
+- Match-state detection based on the recovered project's scoreboard team heuristic,
+  with the original Russian game-start and team-victory chat markers as additional signals.
+- Generator countdowns are read from nearby server-provided armor-stand holograms.
+- Each HUD feature can be toggled independently and survives restart.
 
 ## Migration status
 
-The recovered upstream Forge project has 83 Java files. Its Forge event bus,
-configuration framework, commands, minimap, chat listeners and remaining
-feature modules need individual migration. Decompiled MCP/SRG references must
-be checked against the 1.8.9 mappings. Features intended to provide unfair
-multiplayer advantage, player tracking/ESP, automated aiming or anti-cheat
-evasion are intentionally excluded.
+The recovered upstream Forge project has 83 Java files. This batch ports the
+match-state and generator-timer foundations without carrying over the Forge event
+bus. Remaining work includes the original command system, hint modules, minimap,
+chat formatting/listeners and settings coverage. Decompiled MCP/SRG references
+must be checked module by module against the target mappings.
 
-The session clock measures local world session time, not a server-confirmed
-BedWars match duration. Match-state detection and the original generator timers
-remain pending chat/scoreboard migration.
+Features intended to provide unfair multiplayer advantage, player tracking/ESP,
+automated aiming or anti-cheat evasion are intentionally excluded.
+
+The session clock measures local world session time. The match clock starts from
+the source project's BedWars scoreboard heuristic or its explicit game-start chat
+line, and stops when the scoreboard no longer matches or the victory line arrives.
+Generator values are only displayed when the matching server holograms are found.
 
 ## Build
 
