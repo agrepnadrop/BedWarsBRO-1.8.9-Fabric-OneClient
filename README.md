@@ -3,24 +3,26 @@
 Target: Minecraft 1.8.9, OneClient 2.14.1, Fabric Loader 0.20.1,
 Ornithe Calamus Gen 2.
 
-## Current migration state
+## Migrated so far
 
-- Ornithe/Ploceus Gradle build scaffold is in place.
-- Fabric client entrypoint and lifecycle mixins replace the Forge bootstrap.
-- A first native client feature is implemented: toggleable status overlay
-  (default key: **O**, category: BedwarsBro).
-- The original Forge event bus, Forge config system, commands, full keybind
-  catalog, minimap, chat listener and feature modules are not yet migrated.
+- Ornithe/Ploceus Gradle build scaffold.
+- Fabric client entrypoint and Minecraft lifecycle/tick mixins.
+- Native keybind registration without Forge ClientRegistry.
+- Status overlay, toggled with **O**.
+- Native non-pausing settings screen, opened with **F8**.
+- Persistent configuration in `bedwarsbro.properties` in the Minecraft game directory.
 
-The upstream recovery repository has 83 recovered Java files. They still
-contain Forge imports and decompiler-style MCP/SRG references; they cannot be
-dropped into a Fabric project unchanged. Migration is being done module by
-module. Multiplayer advantage/anti-cheat evasion features are excluded.
+## Still to migrate
+
+The recovered upstream Forge project has 83 Java files. Its Forge event bus,
+configuration framework, commands, minimap, chat listeners and remaining
+feature modules need individual migration. Decompiler-style MCP/SRG references
+must be checked against the 1.8.9 mappings. Features intended to provide
+unfair multiplayer advantage or evade anti-cheat are intentionally excluded.
 
 ## Build
 
 Requires JDK 25. Run `gradle --no-daemon build`; output is under
-`build/libs/`. GitHub Actions is configured to run the same build on pushes
-to this branch and pull requests.
+`build/libs/`. GitHub Actions builds this branch and PR #1.
 
 Upstream recovered sources: https://github.com/agrepnadrop/vdsfwedfs
